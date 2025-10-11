@@ -1,4 +1,4 @@
-import { placeOrder,getHoldings } from "./zerodha_trade";
+import { placeOrder,getHoldings,getProfile } from "./zerodha_trade";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
@@ -32,6 +32,16 @@ server.tool("Sell-Stock","Sells the stock of user using zerodha broker. The orde
     placeOrder(stock,"SELL",quantity);
     return {
     content: [{ type: "text", text: "Stock has been bought" }]
+    }
+  }
+);
+
+server.tool("Get-Profile","Gets my profile linked to  Zerodha Broker account.",
+  {},
+  async () => {
+    getProfile()
+    return {
+      content:[{type:"text",text: "Profile has been fetched" }]
     }
   }
 );
